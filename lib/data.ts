@@ -12,6 +12,7 @@ async function fetchObjects<T>(type: string): Promise<T[]> {
     const response = previewToken ? await query.status('any') : await query
     return (response.objects ?? []) as T[]
   } catch (error) {
+    console.error(`[cosmic] Failed to fetch "${type}":`, error)
     if (hasStatus(error) && error.status === 404) {
       return []
     }
