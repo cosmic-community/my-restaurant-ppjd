@@ -18,7 +18,8 @@ export async function getCosmic(previewToken?: string) {
     bucketSlug: (process.env.COSMIC_BUCKET_SLUG || process.env.NEXT_PUBLIC_COSMIC_BUCKET_SLUG) as string,
     readKey: process.env.COSMIC_READ_KEY as string,
     writeKey: process.env.COSMIC_WRITE_KEY,
-    ...(token ? { previewToken: token } : {}),
+    // Match the write client in lib/cosmic.ts. Preview requests use the token instead.
+    ...(token ? { previewToken: token } : { apiEnvironment: 'staging' as const }),
   })
   return { cosmic, previewToken: token }
 }
