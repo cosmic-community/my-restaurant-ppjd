@@ -15,7 +15,7 @@ export async function getPreviewToken(): Promise<string | undefined> {
 export async function getCosmic(previewToken?: string) {
   const token = previewToken || (await getPreviewToken())
   const cosmic = createBucketClient({
-    bucketSlug: process.env.COSMIC_BUCKET_SLUG as string,
+    bucketSlug: (process.env.COSMIC_BUCKET_SLUG || process.env.NEXT_PUBLIC_COSMIC_BUCKET_SLUG) as string,
     readKey: process.env.COSMIC_READ_KEY as string,
     writeKey: process.env.COSMIC_WRITE_KEY,
     ...(token ? { previewToken: token } : {}),
