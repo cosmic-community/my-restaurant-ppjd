@@ -1,0 +1,23 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "My Restaurant Concierge",
+    "domain": "my-restaurant-ppjd.cosmic.site"
+  },
+  "agent": {
+    "protocols": [
+      {
+        "type": "conciergeprotocol.org/cap",
+        "endpoint": "https://dapi.cosmic-staging.com/cap/v1/ck_3482f7f5dab412a88e5b30e0f1e95a5e",
+        "description": "Answers questions for My Restaurant Concierge"
+      }
+    ]
+  },
+  "extensions": {
+    "conciergeprotocol.org/cap": [
+      {
+        "version": "1"
+      }
+    ]
+  }
+}
